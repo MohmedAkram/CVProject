@@ -1,0 +1,55 @@
+svm results
+Primary representation (highest CV accuracy): hist
+Accuracy = correct / total test images. Macro-F1 = unweighted mean of per-class F1.
+
+=== hist ===
+best params: {'clf__C': 0.01, 'clf__kernel': 'linear'}
+5-fold CV accuracy (train only): 0.9556
+test accuracy: 0.9333  (28/30)
+test macro-F1: 0.9330
+confusion matrix (rows=true, cols=predicted):
+[[5 0 0 0 0 0]
+ [0 5 0 0 0 0]
+ [0 0 5 0 0 0]
+ [0 0 0 5 0 0]
+ [0 1 0 0 4 0]
+ [0 0 0 0 1 4]]
+              precision    recall  f1-score   support
+
+           1      1.000     1.000     1.000         5
+           2      0.833     1.000     0.909         5
+           3      1.000     1.000     1.000         5
+           4      1.000     1.000     1.000         5
+           5      0.800     0.800     0.800         5
+           6      1.000     0.800     0.889         5
+
+    accuracy                          0.933        30
+   macro avg      0.939     0.933     0.933        30
+weighted avg      0.939     0.933     0.933        30
+
+
+=== gray_pca ===
+best params: {'clf__C': 10, 'clf__gamma': 'scale', 'clf__kernel': 'rbf'}
+5-fold CV accuracy (train only): 0.7474
+test accuracy: 0.6667  (20/30)
+test macro-F1: 0.5864
+confusion matrix (rows=true, cols=predicted):
+[[1 4 0 0 0 0]
+ [0 4 1 0 0 0]
+ [0 0 5 0 0 0]
+ [0 0 0 5 0 0]
+ [0 0 0 0 5 0]
+ [0 2 1 1 1 0]]
+              precision    recall  f1-score   support
+
+           1      1.000     0.200     0.333         5
+           2      0.400     0.800     0.533         5
+           3      0.714     1.000     0.833         5
+           4      0.833     1.000     0.909         5
+           5      0.833     1.000     0.909         5
+           6      0.000     0.000     0.000         5
+
+    accuracy                          0.667        30
+   macro avg      0.630     0.667     0.586        30
+weighted avg      0.630     0.667     0.586        30
+
