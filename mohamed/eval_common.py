@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+import joblib
 from sklearn.metrics import (accuracy_score, f1_score, confusion_matrix,
                              classification_report, ConfusionMatrixDisplay)
 
@@ -29,6 +30,13 @@ def run(model_name, estimator, param_grid):
         cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
         gs = GridSearchCV(pipe, param_grid, cv=cv, scoring="accuracy", n_jobs=-1)
         gs.fit(Xtr, ytr)
+        model_dir = os.path.join(RES, "saved_models", model_name)
+        os.makedirs(model_dir, exist_ok=True)
+
+        joblib.dump(
+            gs.best_estimator_,
+            os.path.join(model_dir, f"{feat}_model.pkl")
+        )
 
         pred = gs.predict(Xte)
         acc = accuracy_score(yte, pred)
